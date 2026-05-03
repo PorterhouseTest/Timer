@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>UGC Round Timer</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body class="state-idle">
+    <main class="app" aria-live="polite">
+      <header class="brand">
+        <img src="UGC3000.png" alt="UGC gym logo" class="brand-logo">
+      </header>
+
+      <section class="timer-stage" aria-label="Round timer">
+        <button id="timerFace" class="timer-face" type="button" aria-label="Start or pause timer">
+          <svg class="progress-ring" viewBox="0 0 240 240" aria-hidden="true">
+            <circle class="ring-track" cx="120" cy="120" r="108"></circle>
+            <circle id="progressRing" class="ring-progress" cx="120" cy="120" r="108"></circle>
+          </svg>
+          <span id="timerText" class="timer-text">05:00</span>
+        </button>
+      </section>
+
+      <div id="currentClock" class="current-clock" aria-label="Current time"></div>
+
+      <nav class="quick-buttons" aria-label="Quick timer presets">
+        <button id="drillsButton" class="quick-button" type="button">
+          <span>Drills</span>
+        </button>
+        <button id="roundsButton" class="quick-button active" type="button">
+          <span>Rounds</span>
+        </button>
+        <button id="settingsButton" class="quick-button" type="button">
+          <span>Settings</span>
+        </button>
+        <button id="fullscreenButton" class="fullscreen-button" type="button" aria-label="Toggle fullscreen" title="Fullscreen">
+          <span aria-hidden="true">FS</span>
+        </button>
+      </nav>
+    </main>
+
+    <dialog id="settingsDialog" class="settings-dialog">
+      <form id="settingsForm" method="dialog" class="settings-panel">
+        <div class="settings-header">
+          <div>
+            <h1>Settings</h1>
+            <p>Build a custom timer for class, sparring, or drills.</p>
+          </div>
+          <button id="closeSettingsButton" class="icon-button" value="cancel" aria-label="Close settings" type="button">X</button>
+        </div>
+
+        <label>
+          <span>Rounds</span>
+          <input id="roundsInput" type="number" min="1" max="99" value="7" inputmode="numeric">
+        </label>
+
+        <div class="field-grid">
+          <label>
+            <span>Round minutes</span>
+            <input id="workMinutesInput" type="number" min="0" max="30" value="5" inputmode="numeric">
+          </label>
+          <label>
+            <span>Round seconds</span>
+            <input id="workSecondsInput" type="number" min="0" max="59" value="0" inputmode="numeric">
+          </label>
+        </div>
+
+        <div class="field-grid">
+          <label>
+            <span>Rest minutes</span>
+            <input id="restMinutesInput" type="number" min="0" max="15" value="1" inputmode="numeric">
+          </label>
+          <label>
+            <span>Rest seconds</span>
+            <input id="restSecondsInput" type="number" min="0" max="59" value="0" inputmode="numeric">
+          </label>
+        </div>
+
+        <label class="toggle-row">
+          <span>Loop until stopped</span>
+          <input id="loopInput" type="checkbox">
+        </label>
+
+        <div class="settings-actions">
+          <button id="applySettingsButton" class="control-button primary" value="default" type="submit">Apply</button>
+          <button id="cancelSettingsButton" class="control-button" value="cancel" type="button">Cancel</button>
+        </div>
+      </form>
+    </dialog>
+
+    <script src="script.js"></script>
+  </body>
+</html>
